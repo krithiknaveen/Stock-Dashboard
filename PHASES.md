@@ -1,0 +1,20 @@
+# Delivery checkpoints
+
+User requested explicit approval between each phase. Phase 1 and the Phase 2 research terminal are implemented. Phase 2 has remaining provider and instrument-master verification gaps (see README). Phase 3 implements a daily single-symbol ensemble and backtest, with synthetic-only verification here. See PHASE3.md for unmet criteria. Phase 4 implements a gated daily swing paper advisor, versioned models and an intraday descriptive scanner. Real-data validation, live market clearance and long-horizon modeling remain unmet. See PHASE4.md. Phase 5 includes news/calendar adapters, optional local FinBERT, event-risk gating, notification persistence and opt-in transports. External connections and checkpoint execution remain unverified. See PHASE5.md. Phase 6 implements local transaction records, FIFO/XIRR, virtual cash, manual and quote-reference simulated fills, price crossing alerts and learning progress. Real data, full browser testing and multi-user security remain unverified. See PHASE6.md. Phase 7 implements the final release-candidate changes; production acceptance and deployment remain open.
+
+| Phase | Acceptance gate |
+|---|---|
+| 1: Data + overview | Running local UI and API; offline example data; provider registry; honest quality labels; official calendar; tests |
+| 2: Stock detail | NSE/BSE instrument master, searchable securities, timestamped OHLCV, chart intervals based on provider entitlement, independently tested indicators, corporate actions and fundamentals with provenance; no missing data invention |
+| 3: ML and backtest | Reproducible historical manifest; point-in-time joins; purged chronological folds/embargo; baseline, gradient boosting, sequence model, optional FinBERT; held-out calibration; SHAP; model registry; transaction cost and tax policy with assumptions, benchmark, uncertainty and honest OOS metrics; paper/live scores separate |
+| 4: Advisor and trading | Only validated signals, expiration, calibrated probability, risk sizing, abstention on missing/stale data, intraday trading-hour/holiday/circuit checks, no orders executed; threshold coverage curve and realized outcome ledger |
+| 5: News and alerts | News deduplication, licensed sources, timestamps, no unsupported attribution, economic calendar, alert opt-in and retries, notifications without unauthorized sharing |
+| 6: Portfolio, paper trading, learn | Holdings and transactions, XIRR, allocation, concentration, virtual ₹10 lakh cash ledger, fill rules and costs, beginner glossary; no guaranteed returns |
+| 7: Polish and deploy | Authentication, isolation, secure deployment, monitoring, load/accessibility tests, provider entitlement review, restore drills, verified calendar renewal and deployment smoke tests |
+
+## Model governance decisions proposed for approval
+
+No target 70–75% accuracy can be guaranteed. Report accuracy alongside coverage, class balance, precision/recall, net expectancy, drawdown, sample counts and confidence intervals. Calibrate only on separate validation folds and freeze thresholds before final test. Do not use the test set to tune the threshold. Start with a simple baseline before spending on LSTM/TFT. Use an action class only when price freshness, minimum data, market status, model validity and risk policy all pass; otherwise abstain. Separate price forecast probabilities from probabilities of a target hit. Avoid same-bar fill optimism; if target and stop both touched with no tick data, assume adverse ordering or report sensitivity. Benchmark total return against NIFTY 50 TRI where licensed, with matching dates; transaction costs and taxes depend on actual instrument, broker, holding period and investor tax situation and must be versioned, not guessed.
+
+## Phase 7 — release candidate
+Implemented invite-only account sessions and per-user stores, optional PostgreSQL/Redis adapters, staged model maintenance, account opt-ins, frontend deployment generator and CI tests. See PHASE7.md for unmet production acceptance criteria. No public deployment or real-market accuracy has been verified.

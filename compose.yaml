@@ -1,0 +1,20 @@
+services:
+  dashboard:
+    build:
+      context: .
+      args:
+        INSTALL_ML: ${INSTALL_ML:-false}
+        INSTALL_NEWS: ${INSTALL_NEWS:-false}
+    ports:
+      - '127.0.0.1:8000:8000'
+    env_file: .env
+    volumes:
+      - compass-data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+volumes:
+  compass-data:

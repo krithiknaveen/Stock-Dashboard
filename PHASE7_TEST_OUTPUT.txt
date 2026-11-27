@@ -1,0 +1,10 @@
+s....................................................................... [ 90%]
+........                                                                 [100%]
+=============================== warnings summary ===============================
+backend/tests/test_phase3.py: 8 warnings
+backend/tests/test_phase4.py: 10 warnings
+  /opt/pyvenv/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+79 passed, 1 skipped, 18 warnings in 17.13s

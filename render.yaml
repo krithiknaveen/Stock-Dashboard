@@ -1,0 +1,50 @@
+# Free, single-instance research preview. No paid services or disks.
+services:
+  - type: web
+    name: market-compass-backend
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: pip install -r requirements-hosted.txt
+    startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT --workers 1 --no-access-log
+    healthCheckPath: /api/health
+    autoDeployTrigger: 'off'
+    envVars:
+      - key: PYTHON_VERSION
+        value: '3.12.10'
+      - key: FREE_HOSTING
+        value: 'true'
+      - key: ENABLE_ACCOUNTS
+        value: 'true'
+      - key: PUBLIC_DEPLOYMENT
+        value: 'true'
+      - key: PUBLIC_ORIGIN
+        sync: false
+      - key: VAULT_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: DATA_DIR
+        value: /tmp/market-compass
+      - key: DURABLE_SQLITE
+        value: 'true'
+      - key: ENABLE_PUBLIC_DATA
+        value: 'false'
+      - key: ENABLE_NEWS_RSS
+        value: 'false'
+      - key: ENABLE_NEWS_SCHEDULER
+        value: 'false'
+      - key: ENABLE_PRICE_ALERT_SCHEDULER
+        value: 'false'
+      - key: ENABLE_FINBERT
+        value: 'false'
+      - key: ENABLE_EXTERNAL_ALERTS
+        value: 'false'
+      - key: REQUIRE_DRIFT_CHECK
+        value: 'true'
+      - key: BOOTSTRAP_EMAIL
+        sync: false
+      - key: BOOTSTRAP_SALT
+        sync: false
+      - key: BOOTSTRAP_HASH
+        sync: false
