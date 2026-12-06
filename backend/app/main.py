@@ -200,4 +200,6 @@ app.include_router(performance_router)
 app.include_router(advisor_router)
 app.include_router(news_router)
 app.include_router(portfolio_router)
+from .live_desk import router as live_desk_router
+app.include_router(live_desk_router)
 app.mount('/',StaticFiles(directory=ROOT/'frontend',html=True),name='frontend')
